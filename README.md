@@ -1,39 +1,41 @@
-# 👋 Hello, I'm Abdulkadir Turan!  
-Developer • A person who loves to create
+# Abdulkadir Turan
 
-## 💻 About Me
-- 🎓 I'm a Computer Engineering student at Üsküdar University.  
-- 🌱 Currently, I'm working on:  `Angular`, `DevOps`, `.NET`, `Linux`
-- 🚀 I love learning new things and developing projects.
+Backend developer building financial systems in .NET. Computer engineering graduate of Üsküdar University, and a student of 42 School, where I learned C from memory up. Looking for a backend role in fintech.
 
-## 🔧 Technologies I Use
-![My Skills](https://skillicons.dev/icons?i=cs,java,spring,react,dotnet,html,css,js,ts,python,linux,mysql,postgres,docker,kubernetes,aws,git&perline=8)
+## Featured
 
-## 🚀 Featured Projects
+### [Banking](https://github.com/kdrturan/Fintech)
 
-### 🔹 [ReCapProject](https://github.com/kdrturan/ReCapProject)
-A **Rent-A-Car RESTful API** project built using layered architecture. It utilizes **Entity Framework Core** for database interaction, **JWT** for secure authentication, and **FluentValidation** for model validation.  
-**🛠 Tech Stack:** C#, .NET, EF Core, JWT, FluentValidation
+A digital banking backend in .NET 10, built around what makes moving money hard: a double-entry ledger, concurrent transfers, retries and crashes, and messages that must not be lost.
 
----
+- Transfers lock accounts in order, replay the first response to a retried `Idempotency-Key`, and are finished by a recovery job after a crash.
+- Every change is announced through a transactional outbox and RabbitMQ to idempotent consumers; a hash-chained audit log records who did what.
+- A modular monolith whose Notifications module was later moved into a service of its own, behind a gateway, without losing a message.
+- Health checks, logs, traces and metrics through OpenTelemetry, alarms tested like code, nightly ledger reconciliation.
+- **772 tests** on real PostgreSQL and RabbitMQ through Testcontainers, and **47 ADRs** that say why.
 
-### 🔹 [Minishell](https://github.com/kdrturan/Minishell)
-A **POSIX-compliant shell** written in C. Supports execution of external programs, pipes (`|`), redirections (`>`, `<`), built-in commands, and environment variable handling.  
-**🛠 Tech Stack:** C, POSIX APIs, Signals, Pipes, Fork/Exec
+`C#` `ASP.NET Core` `EF Core` `PostgreSQL` `RabbitMQ` `Valkey` `OpenTelemetry` `Docker` `xUnit`
 
----
+### [ISO 8583](https://github.com/kdrturan/iso-8583)
 
-### 🔹 [Microservice Demo](https://github.com/kdrturan/DotNet-MicroserviceDemo)
-A sample **e-commerce microservice architecture** built with **ASP.NET Core**. It features Dockerized services, asynchronous communication via **RabbitMQ**, caching with **Redis**, and persistent data storage using **PostgreSQL**.  
-**🛠 Tech Stack:** ASP.NET Core, Docker, RabbitMQ, Redis, PostgreSQL
+The message format behind card payments, written from scratch: a codec for the MTI, bitmaps and fields, and a TCP echo server and client with length-prefixed frames. Then compared with NetCore8583: the same bytes, and a much stricter reader.
 
----
+- Every broken input is refused with the byte it breaks at; the PAN is masked wherever a message is printed.
+- **255 tests**, including split and stuck-together TCP frames, and **8 ADRs**.
 
-### 🔹 Etkinly *(in progress)*
-An **event-driven platform** for real-time event management. It follows a microservice-based architecture and focuses on high scalability and asynchronous workflows.  
-**🛠 Tech Stack:** .NET Core, Event-Driven Architecture  
-**📦 Repository:** Coming soon
+`C#` `.NET 10` `TCP` `xUnit`
 
----
+## Other projects
 
-Feel free to explore my repositories and give them a ⭐!
+| Project | What it is |
+|---|---|
+| [eShop Microservices](https://github.com/kdrturan/eshop-microservises) | An e-commerce system in .NET 8 microservices: CQRS, DDD, vertical slices, gRPC, RabbitMQ with MassTransit, Redis, a YARP gateway |
+| [Credit risk prediction](https://github.com/kdrturan/makine-ogrenmesi-final-odev) | An end-to-end machine learning project that predicts whether a loan application is risky: five models compared, and explained (Python, scikit-learn) |
+| [Robot Mobile App](https://github.com/kdrturan/Robot-Mobile-App) | A React Native app that controls a ROS robot over Wi-Fi |
+| [Blucky](https://github.com/kdrturan/Blucky) | A link page stored on the Sui blockchain, with Walrus storage |
+| [Minishell](https://github.com/kdrturan/Minishell) | A POSIX shell in C: parsing, pipes, redirections, signals |
+| [Philosophers](https://github.com/kdrturan/Ft_Philosophers) | The dining philosophers with POSIX threads and mutexes, in C |
+
+## Tools
+
+![Tools](https://skillicons.dev/icons?i=cs,dotnet,postgres,rabbitmq,redis,docker,aws,jenkins,githubactions,linux,git,c,python,ts,angular,react,java,spring&perline=9)
